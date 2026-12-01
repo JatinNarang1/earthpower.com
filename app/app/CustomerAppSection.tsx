@@ -18,16 +18,6 @@ const CheckIcon = () => (
   </svg>
 )
 
-// QR Icon
-const QrIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" style={{ flexShrink: 0 }}>
-    <rect x="3" y="3" width="7" height="7" />
-    <rect x="14" y="3" width="7" height="7" />
-    <rect x="14" y="14" width="7" height="7" />
-    <rect x="3" y="14" width="7" height="7" />
-  </svg>
-)
-
 // Shield Icon
 const ShieldIcon = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" style={{ flexShrink: 0 }}>
@@ -104,7 +94,7 @@ export function CustomerAppSection({ hidden, style }: { hidden?: boolean; style?
                 </div>
               </div>
 
-              {/* Action Buttons: Install APK & Scan QR */}
+              {/* Action Button: Install APK */}
               <div className="ps-actions-row">
                 <a
                   className="btn-ps-install"
@@ -115,11 +105,6 @@ export function CustomerAppSection({ hidden, style }: { hidden?: boolean; style?
                 >
                   <DownloadIcon />
                   Install APK (18 MB)
-                </a>
-
-                <a className="btn-ps-outline" href="#download-qr">
-                  <QrIcon />
-                  Scan QR Code
                 </a>
               </div>
 
