@@ -132,6 +132,30 @@ export function CustomerAppSection({ hidden, style }: { hidden?: boolean; style?
                 <span>Verified Safe · Signed by EarthPower · Zero Malware · 100% Ad-Free</span>
               </div>
             </div>
+
+            {/* Official QR code — beside the app details so customers see it first */}
+            <aside className="ps-qr-box ps-qr-hero" id="download-qr" aria-label="Scan to download the app">
+              <div className="ps-qr-image">
+                <Image
+                  src="/app/qr-code.png"
+                  alt="Official EarthPower Battery APK Download QR Code"
+                  width={180}
+                  height={180}
+                  priority
+                />
+              </div>
+              <h3>Scan to download the app</h3>
+              <p>Point your phone camera at the code to download the EarthPower Battery APK directly.</p>
+              <a
+                href={APP_LINKS.directApk}
+                target="_blank"
+                rel="noopener noreferrer"
+                download="earthpower-customer.apk"
+                className="ps-qr-link"
+              >
+                Or install the APK directly
+              </a>
+            </aside>
           </div>
         </div>
       </section>
@@ -291,58 +315,6 @@ export function CustomerAppSection({ hidden, style }: { hidden?: boolean; style?
                 </svg>
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Direct APK Download & Official QR Code Card */}
-      <section className="wrap" id="download-qr">
-        <div className="ps-download-card">
-          <div className="ps-download-info">
-            <h2>Download EarthPower Battery</h2>
-            <p>
-              Install the official Android application package directly on your smartphone or tablet. The package is cryptographically signed by EarthPower and verified for all Android 8.0+ devices.
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
-              <a
-                className="btn-ps-install"
-                href={APP_LINKS.directApk}
-                target="_blank"
-                rel="noopener noreferrer"
-                download="earthpower-customer.apk"
-              >
-                <DownloadIcon />
-                Download APK (v1.0.4)
-              </a>
-              <span style={{ fontSize: '0.84rem', color: '#5f6368', fontFamily: 'var(--f-m)' }}>
-                SHA-Verified · ~18 MB
-              </span>
-            </div>
-          </div>
-
-          {/* Official QR Code Container */}
-          <div className="ps-qr-box">
-            <div className="ps-qr-image">
-              <Image
-                src="/app/qr-code.png"
-                alt="Official EarthPower Battery APK Download QR Code"
-                width={180}
-                height={180}
-                priority
-              />
-            </div>
-            <h3>Scan to download the app</h3>
-            <p>
-              Point your phone camera to download the APK directly to your device.
-            </p>
-            <a
-              href={APP_LINKS.directApk}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ fontSize: '0.82rem', color: '#01875f', fontWeight: 600, textDecoration: 'underline' }}
-            >
-              Direct APK Link Pre-Encoded
-            </a>
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import Hero3D from '@/components/ep/Hero3D'
-import { BESS_CATALOGUE } from '@/lib/site'
+import { APP_LINKS, BESS_CATALOGUE } from '@/lib/site'
 import AppPhone from '@/components/ep/AppPhone'
 import { Arrow, Reveal, SectionHead } from '@/components/ep/ui'
 import { PRODUCTS, STATS } from '@/data/products'
@@ -39,6 +39,32 @@ export default function HomePage() {
             <div><b>Warranty</b><span>Manufacturer coverage</span></div>
             <div><b>−20 to 60 °C</b><span>Operating temperature</span></div>
             <div><b>Bluetooth BMS</b><span>Live monitoring in the app</span></div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ APP QR STRIP (top of page, easy to find) ============ */}
+      <section className="qr-strip dark" id="get-the-app" aria-label="Download the EarthPower app">
+        <div className="wrap">
+          <div className="qr-strip-in">
+            <Image src="/app/qr-code.png" alt="Scan to download the EarthPower Battery app" width={132} height={132} priority />
+            <div className="qr-strip-copy">
+              <div className="eyebrow">EarthPower Battery app</div>
+              <h2>Scan the QR code to download the app</h2>
+              <p>Point your phone camera at the code to get the EarthPower Battery Android app — live battery monitoring over Bluetooth.</p>
+            </div>
+            <div className="qr-strip-cta">
+              <a
+                href={APP_LINKS.directApk}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+                download="earthpower-customer.apk"
+              >
+                Download APK
+              </a>
+              <Link href="/app" className="btn btn-outline">App details <Arrow /></Link>
+            </div>
           </div>
         </div>
       </section>

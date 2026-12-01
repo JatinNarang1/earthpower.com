@@ -1718,3 +1718,43 @@
   }
 }
 
+
+/* QR code beside the app details (above the fold on desktop) */
+@media (min-width: 1025px) {
+  .ps-header-grid:has(.ps-qr-hero) {
+    grid-template-columns: auto minmax(0, 1fr) 240px;
+  }
+}
+.ps-qr-hero {
+  align-self: start;
+  scroll-margin-top: 100px;
+}
+.ps-qr-hero .ps-qr-image {
+  width: 168px;
+  height: 168px;
+}
+.ps-qr-link {
+  font-size: 0.82rem;
+  color: #01875f;
+  font-weight: 600;
+  text-decoration: underline;
+}
+@media (max-width: 1024px) {
+  .ps-qr-hero {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: left;
+    gap: 16px 20px;
+  }
+  .ps-qr-hero > h3, .ps-qr-hero > p, .ps-qr-hero > a { flex: 1 1 220px; }
+}
+@media (max-width: 768px) {
+  .ps-qr-hero { flex-direction: column; text-align: center; }
+  .ps-qr-hero .ps-qr-image { width: min(180px, 100%); height: auto; aspect-ratio: 1; }
+}
+
+/* QR box when the header grid is a single / two-column layout */
+@media (max-width: 1024px) {
+  .ps-qr-hero { grid-column: 1 / -1; width: 100%; max-width: 100%; }
+}
