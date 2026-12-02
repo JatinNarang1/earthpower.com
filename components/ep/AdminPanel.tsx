@@ -113,7 +113,7 @@ export default function AdminPanel() {
       if (statusFilter !== 'all' && e.status !== statusFilter) return false
       if (bizFilter !== 'all' && e.businessType.toLowerCase() !== bizFilter.toLowerCase()) return false
       if (needle) {
-        const hay = `${e.name} ${e.email} ${e.phone} ${e.businessType} ${e.model ?? ''} ${e.message} ${e.notes ?? ''}`.toLowerCase()
+        const hay = `${e.name} ${e.email} ${e.phone} ${e.city ?? ''} ${e.state ?? ''} ${e.businessType} ${e.model ?? ''} ${e.message} ${e.notes ?? ''}`.toLowerCase()
         if (!hay.includes(needle)) return false
       }
       return true
@@ -377,7 +377,7 @@ export default function AdminPanel() {
                 <input
                   id="adm-q"
                   type="search"
-                  placeholder="Search by name, email, phone, model, or message…"
+                  placeholder="Search by name, email, phone, city, state, model, or message…"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                 />
@@ -424,6 +424,9 @@ export default function AdminPanel() {
                       </div>
                       <div className="adm-item-meta">
                         <span>{item.businessType}</span>
+                        {(item.city || item.state) && (
+                          <span>· {[item.city, item.state].filter(Boolean).join(', ')}</span>
+                        )}
                         {item.model && <span>· {item.model}</span>}
                         <span>· {formatDate(item.createdAt)}</span>
                       </div>
@@ -442,6 +445,8 @@ export default function AdminPanel() {
                     <dl className="adm-detail-dl">
                       <div><dt>Phone</dt><dd><a href={`tel:${selected.phone}`}>{selected.phone}</a></dd></div>
                       <div><dt>Email</dt><dd><a href={`mailto:${selected.email}`}>{selected.email}</a></dd></div>
+                      <div><dt>City</dt><dd>{selected.city || 'Not specified'}</dd></div>
+                      <div><dt>State</dt><dd>{selected.state || 'Not specified'}</dd></div>
                       <div><dt>Business Type</dt><dd>{selected.businessType}</dd></div>
                       <div><dt>Model</dt><dd>{selected.model || 'Not specified'}</dd></div>
                       <div><dt>Submitted</dt><dd>{formatDate(selected.createdAt)}</dd></div>

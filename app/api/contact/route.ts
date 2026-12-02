@@ -8,6 +8,8 @@ interface ContactData {
   name: string
   phone: string
   email: string
+  city: string
+  state: string
   businessType: string
   model?: string
   message: string
@@ -22,11 +24,13 @@ export async function POST(request: NextRequest) {
     const name = typeof data.name === 'string' ? data.name.trim() : ''
     const phone = typeof data.phone === 'string' ? data.phone.replace(/[\s\-()]/g, '').replace(/^\+?91/, '') : ''
     const email = typeof data.email === 'string' ? data.email.trim() : ''
+    const city = typeof data.city === 'string' ? data.city.trim() : ''
+    const state = typeof data.state === 'string' ? data.state.trim() : ''
     const businessType = typeof data.businessType === 'string' ? data.businessType.trim() : ''
     const model = typeof data.model === 'string' ? data.model.trim() : ''
     const message = typeof data.message === 'string' ? data.message.trim() : ''
 
-    if (!name || !phone || !email || !businessType || !message) {
+    if (!name || !phone || !email || !city || !state || !businessType || !message) {
       return NextResponse.json({ error: 'All required fields must be filled in.' }, { status: 400 })
     }
 
@@ -45,6 +49,8 @@ export async function POST(request: NextRequest) {
       name,
       phone,
       email,
+      city,
+      state,
       businessType,
       model: model || undefined,
       message,
@@ -72,6 +78,8 @@ export async function POST(request: NextRequest) {
             <p><strong>Name:</strong> ${esc(name)}</p>
             <p><strong>Phone:</strong> ${esc(phone)}</p>
             <p><strong>Email:</strong> ${esc(email)}</p>
+            <p><strong>City:</strong> ${esc(city)}</p>
+            <p><strong>State:</strong> ${esc(state)}</p>
             <p><strong>Business Type:</strong> ${esc(businessType)}</p>
             ${model ? `<p><strong>Model of Interest:</strong> ${esc(model)}</p>` : ''}
             <p><strong>Message:</strong></p>

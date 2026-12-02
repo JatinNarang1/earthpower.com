@@ -36,12 +36,16 @@ CREATE TABLE IF NOT EXISTS website.contact_enquiries (
   name          TEXT NOT NULL,
   phone         TEXT NOT NULL,
   email         TEXT NOT NULL,
+  city          TEXT,
+  state         TEXT,
   business_type TEXT NOT NULL,
   model         TEXT,
   message       TEXT NOT NULL,
   status        TEXT NOT NULL DEFAULT 'new',
   notes         TEXT
 );
+ALTER TABLE website.contact_enquiries ADD COLUMN IF NOT EXISTS city TEXT;
+ALTER TABLE website.contact_enquiries ADD COLUMN IF NOT EXISTS state TEXT;
 CREATE INDEX IF NOT EXISTS contact_enquiries_created_at_idx ON website.contact_enquiries (created_at DESC);
 
 CREATE TABLE IF NOT EXISTS website.warranty_registration (

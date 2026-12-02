@@ -7,6 +7,8 @@ export interface Enquiry {
   name: string
   phone: string
   email: string
+  city?: string
+  state?: string
   businessType: string
   model?: string
   message: string

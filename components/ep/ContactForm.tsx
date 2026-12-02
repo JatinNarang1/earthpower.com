@@ -16,6 +16,8 @@ interface F {
   name: string
   phone: string
   email: string
+  city: string
+  state: string
   businessType: string
   model: string
   message: string
@@ -34,7 +36,7 @@ export default function ContactForm() {
   const comboRef = useRef<HTMLDivElement>(null)
   const inFlightRef = useRef(false)
   const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<F>({
-    defaultValues: { businessType: '', model: '' },
+    defaultValues: { city: '', state: '', businessType: '', model: '' },
   })
 
   const btValue = watch('businessType') ?? ''
@@ -87,6 +89,8 @@ export default function ContactForm() {
     const cleanName = d.name.trim()
     const cleanPhone = d.phone.replace(/\D/g, '').slice(-10)
     const cleanEmail = d.email.trim()
+    const cleanCity = d.city.trim()
+    const cleanState = d.state.trim()
     const cleanBusinessType = d.businessType.trim()
     const cleanMessage = d.message.trim()
 
@@ -123,6 +127,8 @@ export default function ContactForm() {
           name: cleanName,
           phone: cleanPhone,
           email: cleanEmail,
+          city: cleanCity,
+          state: cleanState,
           businessType: cleanBusinessType,
           model: d.model || undefined,
           message: cleanMessage,
@@ -272,6 +278,10 @@ export default function ContactForm() {
           )}
         </div>
         <Err m={errors.businessType?.message} /></div>
+      <div className="fld"><label htmlFor="fc">City *</label>
+        <input id="fc" autoComplete="address-level2" className={errors.city ? 'bad' : ''} {...register('city', { required: 'Please enter your city', validate: (v) => v.trim().length > 0 || 'Please enter your city' })} /><Err m={errors.city?.message} /></div>
+      <div className="fld"><label htmlFor="fs">State *</label>
+        <input id="fs" autoComplete="address-level1" className={errors.state ? 'bad' : ''} {...register('state', { required: 'Please enter your state', validate: (v) => v.trim().length > 0 || 'Please enter your state' })} /><Err m={errors.state?.message} /></div>
       <div className="fld full"><label htmlFor="fmod">Model of interest (optional)</label>
         <select id="fmod" {...register('model')}>
           <option value="">Not sure yet</option>

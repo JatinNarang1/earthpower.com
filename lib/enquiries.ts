@@ -11,6 +11,8 @@ export interface CreateEnquiryInput {
   name: string
   phone: string
   email: string
+  city: string
+  state: string
   businessType: string
   model?: string
   message: string
@@ -23,7 +25,7 @@ export interface UpdateEnquiryInput {
 
 export const getStorageMode = (): 'postgres' => 'postgres'
 
-const COLUMNS = 'id, created_at, updated_at, name, phone, email, business_type, model, message, status, notes'
+const COLUMNS = 'id, created_at, updated_at, name, phone, email, city, state, business_type, model, message, status, notes'
 
 async function db() {
   await ensureWebsiteSchema()
@@ -38,6 +40,8 @@ function rowToEnquiry(r: Record<string, unknown>): Enquiry {
     name: String(r.name),
     phone: String(r.phone),
     email: String(r.email),
+    city: r.city ? String(r.city) : undefined,
+    state: r.state ? String(r.state) : undefined,
     businessType: String(r.business_type),
     model: r.model ? String(r.model) : undefined,
     message: String(r.message),
@@ -54,8 +58,8 @@ export async function listEnquiries(): Promise<Enquiry[]> {
 export async function createEnquiry(input: CreateEnquiryInput): Promise<Enquiry> {
   const now = new Date().toISOString()
   const { rows } = await (await db()).query(
-    `INSERT INTO website.contact_enquiries (id, created_at, updated_at, name, phone, email, business_type, model, message, status)
-     VALUES ($1, $2, $2, $3, $4, $5, $6, $7, $8, 'new')
+    `INSERT INTO website.contact_enquiries (id, created_at, updated_at, name, phone, email, city, state, business_type, model, message, status)
+     VALUES ($1, $2, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'new')
      RETURNING ${COLUMNS}`,
     [
       randomUUID(),
@@ -63,6 +67,8 @@ export async function createEnquiry(input: CreateEnquiryInput): Promise<Enquiry>
       input.name.trim(),
       input.phone.trim(),
       input.email.trim(),
+      input.city.trim(),
+      input.state.trim(),
       input.businessType.trim(),
       input.model?.trim() || null,
       input.message.trim(),

@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
       if (status !== 'all' && isValidStatus(status) && e.status !== status) return false
       if (businessType !== 'all' && e.businessType.toLowerCase() !== businessType.toLowerCase()) return false
       if (q) {
-        const hay = `${e.name} ${e.email} ${e.phone} ${e.businessType} ${e.model ?? ''} ${e.message} ${e.notes ?? ''}`.toLowerCase()
+        const hay = `${e.name} ${e.email} ${e.phone} ${e.city ?? ''} ${e.state ?? ''} ${e.businessType} ${e.model ?? ''} ${e.message} ${e.notes ?? ''}`.toLowerCase()
         if (!hay.includes(q)) return false
       }
       return true
