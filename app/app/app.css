@@ -219,24 +219,6 @@
   width: 18px;
   height: 18px;
 }
-.btn-ps-outline {
-  background: #ffffff;
-  color: #01875f !important;
-  border: 1px solid #dadce0;
-  border-radius: 9999px;
-  height: 48px;
-  padding: 0 24px;
-  font-weight: 600;
-  font-size: 0.92rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.2s;
-}
-.btn-ps-outline:hover {
-  border-color: #01875f;
-  background: #f6fbf8;
-}
 
 /* Play Protect Reassurance */
 .ps-safety-tagline {
@@ -254,25 +236,6 @@
 }
 
 /* Package ID Pill */
-.ps-pkg-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #f1f3f4;
-  border: 1px solid #e8eaed;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  font-family: var(--f-m);
-  font-size: 0.78rem;
-  color: #5f6368;
-  width: max-content;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-.ps-pkg-pill code {
-  color: #202124;
-  font-weight: 500;
-}
 
 /* ---------- Play Store Screenshots Strip ---------- */
 .ps-gallery-section {
@@ -369,21 +332,7 @@
 .ps-screen-card:hover .ps-screen-caption strong {
   color: #01875f;
 }
-.ps-screen-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  width: 100%;
-  display: block;
-  text-align: left;
-  border-radius: 20px;
-}
-.ps-screen-btn:focus-visible {
-  outline: 2px solid #01875f;
-  outline-offset: 4px;
-}
+
 .ps-screen-frame {
   position: relative;
   background: #000000;
@@ -395,12 +344,7 @@
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
-.ps-screen-btn:hover .ps-screen-frame,
-.ps-screen-btn:focus-visible .ps-screen-frame {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-  border-color: #01875f;
-}
+
 .ps-screen-frame img {
   width: 100%;
   height: 100%;
@@ -426,10 +370,7 @@
   pointer-events: none;
   user-select: none;
 }
-.ps-screen-btn:hover .ps-screen-expand,
-.ps-screen-btn:focus-visible .ps-screen-expand {
-  opacity: 1;
-}
+
 .ps-screen-caption {
   font-size: 0.84rem;
   color: #5f6368;
@@ -1301,49 +1242,6 @@
 /* =====================================================================
    DEALER APP SECTION STYLES (MATCHING CUSTOMER APP DESIGN)
    ===================================================================== */
-.dealer-fullpage-cs-banner {
-  background: linear-gradient(90deg, #f0fdf4 0%, #ecfdf5 50%, #f0fdf4 100%);
-  border-bottom: 1px solid #bbf7d0;
-  padding: 12px 0;
-  color: #14532d;
-  font-size: 0.88rem;
-}
-.dealer-fullpage-cs-inner {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: space-between;
-}
-.dealer-cs-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #15803d;
-  color: #ffffff;
-  font-family: var(--f-m);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  padding: 3px 8px;
-  border-radius: 4px;
-}
-.dealer-cs-text {
-  margin: 0;
-  flex: 1;
-  min-width: 0;
-  line-height: 1.45;
-}
-.dealer-cs-link {
-  color: #15803d;
-  font-weight: 700;
-  font-size: 0.84rem;
-  text-decoration: underline;
-  white-space: nowrap;
-}
-.dealer-cs-link:hover {
-  color: #166534;
-}
 
 .ps-dealer-icon {
   position: relative;
@@ -1437,25 +1335,6 @@
 .btn-ps-disabled:hover {
   background: #f1f3f4 !important;
   box-shadow: none !important;
-}
-
-.btn-ps-secondary {
-  background: #ffffff;
-  color: #01875f !important;
-  border: 1px solid #01875f;
-  text-decoration: none;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-}
-.btn-ps-secondary:hover {
-  background: rgba(1, 135, 95, 0.06);
-  border-color: #01875f;
-  box-shadow: 0 2px 8px rgba(1, 135, 95, 0.15);
 }
 
 /* Dealer Phone Preview Cards in Screenshot Gallery */
@@ -1689,12 +1568,6 @@
   border-radius: 4px;
 }
 
-.dealer-qr-placeholder-sub {
-  font-size: 0.75rem;
-  color: #5f6368;
-  margin: 0;
-}
-
 /* Responsive Dealer Rules */
 @media (max-width: 560px) {
   .ps-segmented-control {
@@ -1717,7 +1590,6 @@
     padding: 2px 6px;
   }
 }
-
 
 /* QR code beside the app details (above the fold on desktop) */
 @media (min-width: 1025px) {

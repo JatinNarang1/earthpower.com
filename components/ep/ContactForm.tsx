@@ -7,8 +7,9 @@ import toast from 'react-hot-toast'
 import { CATEGORIES, PRODUCTS } from '@/data/products'
 import { Arrow } from './ui'
 
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
-const WEB3FORMS_ACCESS_KEY = '8ae30dbd-7510-48f3-a4ba-6966d0b1a710'
+// Web3Forms paused — enquiries now submit to /api/contact and appear in /admin.
+// const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
+// const WEB3FORMS_ACCESS_KEY = '8ae30dbd-7510-48f3-a4ba-6966d0b1a710'
 const SUCCESS_MESSAGE = 'Thank you for contacting us. Our team will get back to you soon.'
 
 interface F {
@@ -90,6 +91,7 @@ export default function ContactForm() {
     const cleanMessage = d.message.trim()
 
     try {
+      /* Web3Forms submission commented out — routed to /api/contact & /admin panel
       const formEl = event?.target instanceof HTMLFormElement ? event.target : null
       const formData = formEl ? new FormData(formEl) : new FormData()
       formData.set('access_key', WEB3FORMS_ACCESS_KEY)
@@ -112,6 +114,20 @@ export default function ContactForm() {
         method: 'POST',
         body: formData,
       })
+      */
+
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          phone: cleanPhone,
+          email: cleanEmail,
+          businessType: cleanBusinessType,
+          model: d.model || undefined,
+          message: cleanMessage,
+        }),
+      })
 
       const data = await response.json().catch(() => null)
 
@@ -122,9 +138,11 @@ export default function ContactForm() {
         setBtOpen(false)
       } else {
         const msg =
-          typeof data?.message === 'string' && data.message.trim()
-            ? data.message.trim()
-            : 'We could not send your enquiry right now. Please try again or email us directly.'
+          typeof data?.error === 'string' && data.error.trim()
+            ? data.error.trim()
+            : typeof data?.message === 'string' && data.message.trim()
+              ? data.message.trim()
+              : 'We could not send your enquiry right now. Please try again or email us directly.'
         setApiError(msg)
         toast.error(msg)
       }

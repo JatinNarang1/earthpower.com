@@ -52,6 +52,7 @@ export default function Footer() {
                 <li><Link href="/products">Product datasheets</Link></li>
                 <li><a href={BESS_CATALOGUE.href} download={BESS_CATALOGUE.fileName}>BESS catalogue (PDF)</a></li>
                 <li><Link href="/warranty">Warranty terms &amp; coverage</Link></li>
+                <li><Link href="/warranty#register">Register your warranty</Link></li>
                 <li><Link href="/app">Customer &amp; dealer apps</Link></li>
                 <li><Link href="/faq">Frequently asked questions</Link></li>
               </ul>

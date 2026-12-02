@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
+import { createEnquiry } from '@/lib/enquiries'
 
 export const runtime = 'nodejs'
 
@@ -8,6 +9,7 @@ interface ContactData {
   phone: string
   email: string
   businessType: string
+  model?: string
   message: string
 }
 
@@ -15,111 +17,87 @@ const esc = (v: string) =>
   String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
 
 export async function POST(request: NextRequest) {
-  console.log('API /api/contact called')
-
   try {
     const data: ContactData = await request.json()
-    console.log('Request data received:', { ...data, message: 'REDACTED' })
+    const name = typeof data.name === 'string' ? data.name.trim() : ''
+    const phone = typeof data.phone === 'string' ? data.phone.replace(/[\s\-()]/g, '').replace(/^\+?91/, '') : ''
+    const email = typeof data.email === 'string' ? data.email.trim() : ''
+    const businessType = typeof data.businessType === 'string' ? data.businessType.trim() : ''
+    const model = typeof data.model === 'string' ? data.model.trim() : ''
+    const message = typeof data.message === 'string' ? data.message.trim() : ''
 
-    // Validate required fields
-    if (!data.name || !data.phone || !data.email || !data.businessType || !data.message) {
-      console.warn('Validation failed: Missing fields')
-      return NextResponse.json(
-        { error: 'All fields are required' },
-        { status: 400 }
-      )
+    if (!name || !phone || !email || !businessType || !message) {
+      return NextResponse.json({ error: 'All required fields must be filled in.' }, { status: 400 })
     }
 
-    // Validate email format
     const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i
-    if (!emailRegex.test(data.email)) {
-      console.warn('Validation failed: Invalid email', data.email)
-      return NextResponse.json(
-        { error: 'Invalid email address' },
-        { status: 400 }
-      )
+    if (!emailRegex.test(email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 })
     }
 
-    // Validate phone format (10 digits)
     const phoneRegex = /^[0-9]{10}$/
-    if (!phoneRegex.test(data.phone)) {
-      console.warn('Validation failed: Invalid phone', data.phone)
-      return NextResponse.json(
-        { error: 'Invalid phone number' },
-        { status: 400 }
-      )
+    if (!phoneRegex.test(phone)) {
+      return NextResponse.json({ error: 'Please enter a valid 10-digit phone number.' }, { status: 400 })
     }
 
-    // Check for environment variables
-    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-      console.error('Missing email configuration: EMAIL_USER or EMAIL_PASS not set')
-      return NextResponse.json(
-        { error: 'Server configuration error: Missing email credentials' },
-        { status: 500 }
-      )
-    }
-
-    console.log('Attempting to create transporter with user:', process.env.EMAIL_USER)
-
-    // Create Transporter
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
+    // Persist enquiry to DATABASE_URL (PostgreSQL) when configured, or local store otherwise
+    const saved = await createEnquiry({
+      name,
+      phone,
+      email,
+      businessType,
+      model: model || undefined,
+      message,
     })
 
-    // Verify connection configuration
-    try {
-      await transporter.verify();
-      console.log('Transporter verification successful');
-    } catch (verifyError) {
-      console.error('Transporter verification failed:', verifyError);
-      return NextResponse.json(
-        { error: 'Failed to connect to email server. Check credentials.' },
-        { status: 500 }
-      );
+    // Optional SMTP notification when EMAIL_USER & EMAIL_PASS are configured
+    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+      try {
+        const transporter = nodemailer.createTransport({
+          service: 'gmail',
+          auth: {
+            user: process.env.EMAIL_USER,
+            pass: process.env.EMAIL_PASS,
+          },
+        })
+        await transporter.sendMail({
+          from: process.env.EMAIL_USER,
+          replyTo: email,
+          to: process.env.CONTACT_TO || 'contact@earthpowerbattery.com',
+          subject: model
+            ? `New Earth Power Enquiry (${businessType} · ${model}) from ${name}`
+            : `New Earth Power Enquiry (${businessType}) from ${name}`,
+          html: `
+            <h2>New Contact Form Submission</h2>
+            <p><strong>Name:</strong> ${esc(name)}</p>
+            <p><strong>Phone:</strong> ${esc(phone)}</p>
+            <p><strong>Email:</strong> ${esc(email)}</p>
+            <p><strong>Business Type:</strong> ${esc(businessType)}</p>
+            ${model ? `<p><strong>Model of Interest:</strong> ${esc(model)}</p>` : ''}
+            <p><strong>Message:</strong></p>
+            <p>${esc(message).split('\n').join('<br>')}</p>
+            <br>
+            <p><small>Received on ${new Date().toLocaleString('en-IN')}</small></p>
+          `,
+        })
+      } catch (mailError) {
+        console.warn('Enquiry saved, but optional SMTP email notification failed:', mailError)
+      }
     }
-
-    // Email Content
-    const mailOptions = {
-      from: process.env.EMAIL_USER,
-      replyTo: data.email,
-      to: process.env.CONTACT_TO || 'contact@earthpowerbattery.com', // company inbox (override with CONTACT_TO)
-      subject: `${data.businessType === 'Warranty Registration' ? 'New Warranty Registration' : 'New Contact Form Submission'} from ${data.name}`,
-      html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${esc(data.name)}</p>
-        <p><strong>Phone:</strong> ${esc(data.phone)}</p>
-        <p><strong>Email:</strong> ${esc(data.email)}</p>
-        <p><strong>Business Type:</strong> ${esc(data.businessType)}</p>
-        <p><strong>Message:</strong></p>
-        <p>${esc(data.message).split('\n').join('<br>')}</p>
-        <br>
-        <p><small>Received on ${new Date().toLocaleString('en-IN')}</small></p>
-      `,
-    }
-
-    console.log('Sending email...')
-
-    // Send Email
-    const info = await transporter.sendMail(mailOptions)
-    console.log('Email sent successfully:', info.messageId)
 
     return NextResponse.json(
       {
         success: true,
-        message: 'Message sent successfully'
+        id: saved.id,
+        message: 'Thank you for contacting us. Our team will get back to you soon.',
       },
-      { status: 200 }
+      { status: 200 },
     )
-
   } catch (error) {
-    console.error('Contact form fatal error:', error)
+    console.error('Contact form error:', error)
     return NextResponse.json(
-      { error: 'Failed to send message: ' + (error instanceof Error ? error.message : 'Unknown error') },
-      { status: 500 }
+      { error: 'Unable to submit your enquiry right now. Please try again shortly.' },
+      { status: 500 },
     )
   }
 }

@@ -11,3 +11,7 @@ yarn-error.log
 *.log
 *.mp4
 *.tsbuildinfo
+
+# build artefacts
+.next_old/
+tsconfig.tsbuildinfo

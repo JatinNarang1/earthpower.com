@@ -63,12 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${montserrat.variable} ${mono.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
         <StructuredData />
-        <ClientProviders>
-          <Header />
-          <main id="main" tabIndex={-1} className="relative flex-1">
-            {children}
-          </main>
-          <Footer />
+        <ClientProviders header={<Header />} footer={<Footer />}>
+          {children}
         </ClientProviders>
       </body>
     </html>
