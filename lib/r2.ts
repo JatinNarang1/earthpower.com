@@ -5,12 +5,16 @@ import { serverConfig } from './server-config'
 
 let client: AwsClient | null = null
 function r2(): AwsClient {
+  const { accessKeyId, secretAccessKey, bucket, endpoint, region } = serverConfig.r2
+  if (!accessKeyId || !secretAccessKey || !bucket || !endpoint) {
+    throw new Error('Cloudflare R2 credentials are not configured.')
+  }
   if (!client) {
     client = new AwsClient({
-      accessKeyId: serverConfig.r2.accessKeyId,
-      secretAccessKey: serverConfig.r2.secretAccessKey,
+      accessKeyId,
+      secretAccessKey,
       service: 's3',
-      region: serverConfig.r2.region || 'auto',
+      region: region || 'auto',
     })
   }
   return client

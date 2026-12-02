@@ -12,6 +12,9 @@ import { serverConfig } from './server-config'
 const globalForDb = globalThis as unknown as { __epPool?: Pool; __epSchemaReady?: Promise<void> }
 
 export function getPool(): Pool {
+  if (!serverConfig.databaseUrl) {
+    throw new Error('DATABASE_URL is not configured.')
+  }
   if (!globalForDb.__epPool) {
     globalForDb.__epPool = new Pool({
       connectionString: serverConfig.databaseUrl,

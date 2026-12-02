@@ -11,14 +11,14 @@
 
 const FALLBACK = {
   DATABASE_URL:
-    'postgresql://neondb_owner:npg_VNLltK5hDwR2@ep-holy-field-azcn19pl-pooler.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=verify-full',
+    'postgresql://neondb_owner:npg_Bvjyk5b9hHlQ@ep-royal-block-bitldfew-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require',
   DIRECT_URL:
-    'postgresql://neondb_owner:npg_VNLltK5hDwR2@ep-holy-field-azcn19pl.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=verify-full',
-  R2_ACCOUNT_ID: 'fd31c988dab7c6c5cb76fc074d5fb586',
-  R2_ACCESS_KEY_ID: 'e6949ade2b3cb12cca881551fa24f368',
-  R2_SECRET_ACCESS_KEY: 'bdf0fd7ec516898ba8b4529cc765b620140eebf74e11c61f07bb7a5f2248a0ef',
-  R2_BUCKET_NAME: 'earthpower-files-prod',
-  R2_ENDPOINT: 'https://fd31c988dab7c6c5cb76fc074d5fb586.r2.cloudflarestorage.com',
+    'postgresql://neondb_owner:npg_Bvjyk5b9hHlQ@ep-royal-block-bitldfew.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require',
+  R2_ACCOUNT_ID: '74e98aa441016d82129ee8559c73b4db',
+  R2_ACCESS_KEY_ID: 'af659b3cc5594a7a25e11d806bf8ed5b',
+  R2_SECRET_ACCESS_KEY: '378a36306416113ab64630fed217b19a651ff07ad1e86765fa9d294f4bef7ae5',
+  R2_BUCKET_NAME: 'earthpower-prod-files',
+  R2_ENDPOINT: 'https://74e98aa441016d82129ee8559c73b4db.r2.cloudflarestorage.com',
   R2_PUBLIC_URL: '',
   R2_REGION: 'auto',
   ADMIN_PASSWORD: 'earthpowerbattery',
@@ -32,15 +32,22 @@ if (typeof window !== 'undefined') {
   throw new Error('lib/server-config must never be imported in the browser')
 }
 
+const r2AccountId = get('R2_ACCOUNT_ID')
+const r2Endpoint = (
+  (process.env.R2_ENDPOINT && process.env.R2_ENDPOINT.trim()) ||
+  (r2AccountId ? `https://${r2AccountId}.r2.cloudflarestorage.com` : '') ||
+  FALLBACK.R2_ENDPOINT
+).replace(/\/+$/, '')
+
 export const serverConfig = {
   databaseUrl: get('DATABASE_URL'),
   directUrl: get('DIRECT_URL'),
   r2: {
-    accountId: get('R2_ACCOUNT_ID'),
+    accountId: r2AccountId,
     accessKeyId: get('R2_ACCESS_KEY_ID'),
     secretAccessKey: get('R2_SECRET_ACCESS_KEY'),
     bucket: get('R2_BUCKET_NAME'),
-    endpoint: get('R2_ENDPOINT').replace(/\/+$/, ''),
+    endpoint: r2Endpoint,
     publicUrl: get('R2_PUBLIC_URL').replace(/\/+$/, ''),
     region: get('R2_REGION'),
   },
